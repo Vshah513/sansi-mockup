@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sansi Africa — Brand Direction · Ivy Devs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;background:#06050a;}
+body{
+  background:#06050a;color:#e4dbd0;
+  font-family:'Jost',sans-serif;font-weight:300;line-height:1.65;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+::selection{background:rgba(200,168,75,0.35);color:#f7f1e3;}
+canvas{display:block;}
+
+:root{
+  --black:#06050a;
+  --ink:#0c0a10;
+  --surface:#13101a;
+  --surface-2:#1c1822;
+  --gold:#c8a84b;
+  --gold-light:#e6d49a;
+  --gold-faint:#7a6428;
+  --terra:#b8522e;
+  --terra-soft:#d4896a;
+  --forest:#1b3326;
+  --canopy:#2a5040;
+  --sage:#6b8c72;
+  --sand:#f2ede3;
+  --ivory:#e4dbd0;
+  --warm:#847d74;
+  --mute:#4a4540;
+  --rule:rgba(200,168,75,0.18);
+  --rule-soft:rgba(200,168,75,0.07);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+}
+
+.serif{font-family:var(--serif);}
+.italic{font-style:italic;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:32px 56px;mix-blend-mode:difference;pointer-events:none;
+  transition:opacity 0.6s ease;
+}
+.nav-logo{font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:0.08em;color:#fff;}
+.nav-meta{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.7);font-weight:400;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ HERO */
+.hero{position:relative;height:100vh;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#06050a;}
+#cosmos{position:absolute;inset:0;width:100%;height:100%;}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1100px;height:1100px;background:radial-gradient(circle,rgba(200,168,75,0.06) 0%,rgba(184,82,46,0.03) 30%,transparent 60%);pointer-events:none;}
+.hero-content{position:relative;z-index:5;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 32px;}
+.hero-eyebrow{font-size:10px;letter-spacing:0.5em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:48px;opacity:0;animation:fadeIn 1.4s 0.4s forwards;display:flex;align-items:center;gap:24px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:0.5px;background:var(--gold);opacity:0.5;}
+.hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(80px,13vw,180px);line-height:0.86;color:var(--sand);letter-spacing:-0.015em;opacity:0;animation:rise 1.6s 0.7s cubic-bezier(0.2,0.8,0.2,1) forwards;}
+.hero-title em{font-style:italic;font-weight:300;display:block;background:linear-gradient(180deg,#e6d49a 0%,#c8a84b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-rule{width:0;height:0.5px;background:var(--gold);margin:48px auto;opacity:0.5;animation:expand 1.4s 1.6s cubic-bezier(0.2,0.8,0.2,1) forwards;}
+.hero-tag{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(16px,1.4vw,20px);color:var(--warm);max-width:540px;line-height:1.6;opacity:0;animation:fadeIn 1.4s 2s forwards;}
+.hero-scroll{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5;opacity:0;animation:fadeIn 1.4s 2.6s forwards;}
+.hero-scroll-text{font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--warm);font-weight:400;}
+.hero-scroll-line{width:0.5px;height:48px;background:var(--gold);position:relative;overflow:hidden;}
+.hero-scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--sand);animation:scrollDot 2.4s ease-in-out infinite;}
+@keyframes fadeIn{to{opacity:1;}}
+@keyframes rise{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+@keyframes expand{to{width:80px;}}
+@keyframes scrollDot{0%{top:-100%;}50%{top:100%;}100%{top:100%;}}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ STATEMENT */
+.statement{padding:200px 80px;background:var(--black);position:relative;border-top:0.5px solid var(--rule);border-bottom:0.5px solid var(--rule);}
+.statement-inner{max-width:1280px;margin:0 auto;}
+.statement-label{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:80px;display:flex;align-items:center;gap:16px;}
+.statement-label-num{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--gold-light);}
+.statement-quote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(36px,5vw,68px);line-height:1.18;color:var(--sand);max-width:1100px;letter-spacing:-0.005em;}
+.statement-quote-mark{font-family:var(--serif);font-size:clamp(80px,8vw,120px);color:var(--gold);line-height:0.5;display:block;margin-bottom:24px;font-style:normal;}
+.statement-quote em{color:var(--gold-light);}
+.statement-attr{margin-top:64px;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--warm);display:flex;align-items:center;gap:16px;}
+.statement-attr::before{content:'';width:32px;height:0.5px;background:var(--gold);opacity:0.6;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ SECTION COMMON */
+.section-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;display:flex;align-items:center;gap:14px;font-weight:400;}
+.section-eyebrow-num{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--gold-light);font-weight:400;}
+.section-title{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,96px);line-height:0.95;color:var(--sand);margin-bottom:48px;letter-spacing:-0.01em;}
+.section-title em{font-style:italic;color:var(--gold-light);}
+.section-lede{font-family:var(--serif);font-style:italic;font-weight:300;font-size:22px;color:var(--warm);max-width:600px;line-height:1.6;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ BRIEF */
+.brief{padding:160px 80px;background:var(--ink);border-bottom:0.5px solid var(--rule);}
+.brief-inner{max-width:1280px;margin:0 auto;}
+.brief-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:120px;border-top:0.5px solid var(--rule);}
+.brief-item{padding:48px 56px 48px 0;border-bottom:0.5px solid var(--rule-soft);display:flex;gap:32px;align-items:flex-start;}
+.brief-item:nth-child(2n){padding-right:0;padding-left:56px;border-left:0.5px solid var(--rule-soft);}
+.brief-item-num{font-family:var(--serif);font-style:italic;font-weight:400;font-size:14px;color:var(--gold);min-width:24px;padding-top:4px;}
+.brief-item-content{flex:1;}
+.brief-item-title{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--sand);margin-bottom:12px;line-height:1.2;}
+.brief-item-title em{font-style:italic;color:var(--gold-light);}
+.brief-item-desc{font-size:14px;color:var(--warm);line-height:1.7;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ DESCENT — INTERACTIVE 3D SCROLL DEMO */
+.descent-intro{padding:160px 80px 80px;background:var(--black);max-width:1280px;margin:0 auto;}
+.descent-cta{
+  margin-top:48px;display:inline-flex;align-items:center;gap:16px;
+  font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);font-weight:400;padding:14px 24px;
+  border:0.5px solid var(--gold);border-radius:0;
+  transition:all 0.4s ease;cursor:pointer;background:transparent;
+}
+.descent-cta:hover{background:var(--gold);color:var(--black);}
+.descent-cta-arrow{font-family:var(--serif);font-style:italic;font-size:18px;letter-spacing:0;text-transform:none;}
+
+/* The interactive demo — sticky scroll */
+.descent-demo{
+  position:relative;
+  height:600vh; /* gives 6 viewport heights of scroll */
+  background:var(--black);
+}
+.descent-stage-area{
+  position:sticky;top:0;height:100vh;width:100%;
+  overflow:hidden;background:#06050a;
+}
+#descentScene{position:absolute;inset:0;width:100%;height:100%;}
+.descent-vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse 90% 90% at 50% 50%,transparent 40%,rgba(0,0,0,0.6) 100%);
+}
+.descent-grain{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  opacity:0.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* HUD overlay on the descent scene */
+.descent-hud{
+  position:absolute;inset:0;pointer-events:none;z-index:5;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:48px 64px;
+}
+.descent-hud-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.descent-hud-altitude{
+  font-family:var(--serif);font-weight:300;color:var(--gold-light);
+  display:flex;flex-direction:column;gap:4px;
+}
+.descent-hud-altitude-label{
+  font-family:var(--sans);font-size:9px;letter-spacing:0.4em;
+  text-transform:uppercase;color:var(--gold);font-weight:400;
+}
+.descent-hud-altitude-value{
+  font-size:48px;font-weight:300;line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:-0.02em;
+}
+.descent-hud-altitude-unit{
+  font-family:var(--sans);font-size:11px;letter-spacing:0.2em;
+  color:var(--warm);font-weight:400;text-transform:uppercase;
+}
+.descent-hud-coords{
+  text-align:right;font-family:var(--sans);font-size:10px;
+  letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;font-weight:400;
+}
+.descent-hud-coords-line{margin-bottom:6px;}
+.descent-hud-coords-line span{color:var(--warm);margin-right:8px;}
+
+.descent-hud-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+
+.descent-stage-label{
+  display:flex;flex-direction:column;gap:8px;max-width:480px;
+  transition:opacity 0.6s ease;
+}
+.descent-stage-label-roman{
+  font-family:var(--serif);font-style:italic;font-size:13px;
+  color:var(--gold);font-weight:400;letter-spacing:0.05em;
+}
+.descent-stage-label-name{
+  font-family:var(--serif);font-weight:300;font-size:42px;
+  line-height:1.05;color:var(--sand);letter-spacing:-0.01em;
+}
+.descent-stage-label-name em{font-style:italic;color:var(--gold-light);}
+.descent-stage-label-sub{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:15px;color:var(--warm);line-height:1.6;
+}
+
+/* progress strip */
+.descent-progress{
+  display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+}
+.descent-progress-label{
+  font-size:9px;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--warm);font-weight:400;
+}
+.descent-progress-bar{
+  width:240px;height:1px;background:rgba(200,168,75,0.2);position:relative;
+}
+.descent-progress-fill{
+  position:absolute;top:0;left:0;height:100%;width:0;
+  background:var(--gold);transition:width 0.1s linear;
+}
+.descent-progress-stages{
+  display:flex;justify-content:space-between;width:240px;font-size:9px;
+  font-family:var(--serif);font-style:italic;color:var(--gold);
+}
+.descent-progress-stages span{opacity:0.4;transition:opacity 0.3s;}
+.descent-progress-stages span.active{opacity:1;}
+
+/* End cap below descent demo */
+.descent-recap{
+  padding:160px 80px;background:var(--ink);border-top:0.5px solid var(--rule);border-bottom:0.5px solid var(--rule);
+}
+.descent-recap-inner{max-width:1280px;margin:0 auto;}
+.descent-stages-list{margin-top:80px;border-top:0.5px solid var(--rule);}
+.descent-stage-row{display:grid;grid-template-columns:80px 1fr 320px;align-items:flex-start;gap:48px;padding:40px 0;border-bottom:0.5px solid var(--rule-soft);}
+.descent-stage-roman{font-family:var(--serif);font-style:italic;font-weight:400;font-size:48px;color:var(--gold);line-height:1;}
+.descent-stage-name{font-family:var(--serif);font-weight:300;font-size:32px;line-height:1.1;color:var(--sand);margin-bottom:12px;letter-spacing:-0.01em;}
+.descent-stage-name em{font-style:italic;color:var(--gold-light);}
+.descent-stage-time{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-faint);margin-bottom:16px;}
+.descent-stage-desc{font-size:14px;color:var(--warm);line-height:1.75;max-width:520px;}
+.descent-stage-sense{font-family:var(--serif);font-style:italic;font-weight:300;font-size:14px;color:var(--gold-light);line-height:1.6;padding-top:8px;border-top:0.5px solid var(--rule-soft);}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ ALTERNATE CONCEPTS */
+.alts{padding:160px 80px;background:var(--black);border-bottom:0.5px solid var(--rule);}
+.alts-inner{max-width:1280px;margin:0 auto;}
+.alts-grid{
+  margin-top:120px;display:grid;grid-template-columns:1fr;gap:80px;
+}
+.alt-concept{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:0.5px solid var(--rule);overflow:hidden;
+  min-height:560px;
+}
+.alt-concept:nth-child(2n){direction:rtl;}
+.alt-concept:nth-child(2n) > *{direction:ltr;}
+.alt-stage{
+  position:relative;background:var(--ink);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  min-height:480px;
+}
+.alt-stage canvas, .alt-stage svg{display:block;width:100%;height:100%;position:absolute;inset:0;}
+.alt-stage-label{
+  position:absolute;bottom:24px;left:24px;z-index:5;pointer-events:none;
+  font-size:9px;letter-spacing:0.4em;text-transform:uppercase;
+  color:rgba(230,212,154,0.6);font-weight:400;
+  display:flex;align-items:center;gap:12px;
+}
+.alt-stage-label::before{content:'';width:20px;height:0.5px;background:rgba(230,212,154,0.6);}
+.alt-stage-hint{
+  position:absolute;top:24px;right:24px;z-index:5;
+  font-family:var(--serif);font-style:italic;font-size:13px;
+  color:var(--gold-light);background:rgba(6,5,10,0.6);
+  padding:6px 14px;border:0.5px solid var(--rule);
+  pointer-events:none;
+}
+.alt-text{padding:64px 56px;display:flex;flex-direction:column;justify-content:center;background:var(--ink);}
+.alt-num{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-bottom:24px;}
+.alt-name{font-family:var(--serif);font-weight:300;font-size:48px;line-height:1.05;color:var(--sand);margin-bottom:24px;letter-spacing:-0.01em;}
+.alt-name em{font-style:italic;color:var(--gold-light);}
+.alt-desc{font-size:14px;color:var(--warm);line-height:1.85;max-width:420px;margin-bottom:32px;}
+.alt-meta{display:flex;flex-direction:column;gap:8px;padding-top:24px;border-top:0.5px solid var(--rule-soft);}
+.alt-meta-row{display:grid;grid-template-columns:80px 1fr;gap:16px;font-size:11px;align-items:baseline;}
+.alt-meta-key{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--mute);font-weight:400;}
+.alt-meta-val{color:var(--ivory);font-weight:300;line-height:1.6;}
+
+/* Specific alt stages */
+.alt-night{background:radial-gradient(ellipse at center,#1a1428 0%,#06050a 80%);}
+.alt-tide{background:linear-gradient(180deg,#1a2535 0%,#0a1825 100%);}
+.alt-map{background:#0a0810;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ MOTION STRIP */
+.motion{background:var(--black);padding:120px 0;overflow:hidden;border-top:0.5px solid var(--rule);border-bottom:0.5px solid var(--rule);position:relative;}
+.motion-track{display:flex;align-items:center;gap:0;white-space:nowrap;animation:slide 40s linear infinite;}
+.motion-word{font-family:var(--serif);font-weight:300;font-size:clamp(64px,9vw,140px);line-height:1;color:var(--sand);padding:0 48px;letter-spacing:-0.01em;}
+.motion-word.italic{font-style:italic;color:var(--gold-light);}
+.motion-word.outline{-webkit-text-stroke:1px var(--gold);color:transparent;}
+.motion-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+@keyframes slide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ PALETTE */
+.palette{padding:160px 80px 0;background:var(--ink);border-bottom:0.5px solid var(--rule);}
+.palette-header{max-width:1280px;margin:0 auto 100px;}
+.palette-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:0.5px solid var(--rule);}
+.swatch{height:420px;display:flex;flex-direction:column;justify-content:space-between;padding:32px 24px;position:relative;overflow:hidden;transition:transform 0.6s cubic-bezier(0.2,0.8,0.2,1);cursor:pointer;}
+.swatch:hover{transform:translateY(-12px);}
+.swatch-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.swatch-num{font-family:var(--serif);font-style:italic;font-size:13px;opacity:0.6;font-weight:400;}
+.swatch-name{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;margin-bottom:8px;}
+.swatch-hex{font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:0.2em;opacity:0.7;margin-bottom:12px;}
+.swatch-role{font-size:11px;line-height:1.5;font-weight:300;opacity:0.7;font-family:var(--serif);font-style:italic;}
+.s-night{background:#06050a;color:#e6d49a;border-right:0.5px solid var(--rule);}
+.s-ink{background:#0c0a10;color:#c8a84b;border-right:0.5px solid var(--rule);}
+.s-gold{background:#c8a84b;color:#2a1f08;border-right:0.5px solid #2a1f08;}
+.s-terra{background:#b8522e;color:#fbe9da;border-right:0.5px solid #2a1108;}
+.s-forest{background:#1b3326;color:#a8c8b0;border-right:0.5px solid #08120a;}
+.s-sand{background:#f2ede3;color:#2a2520;}
+.palette-note{max-width:1280px;margin:0 auto;padding:60px 0;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm);}
+.palette-note-detail{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold-light);text-transform:none;letter-spacing:0;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ TYPOGRAPHY */
+.typography{padding:160px 80px;background:var(--black);border-bottom:0.5px solid var(--rule);}
+.type-inner{max-width:1280px;margin:0 auto;}
+.type-spec{margin-top:120px;display:grid;grid-template-columns:1fr;gap:0;border-top:0.5px solid var(--rule);}
+.type-row{padding:80px 0;border-bottom:0.5px solid var(--rule-soft);display:grid;grid-template-columns:240px 1fr;gap:80px;align-items:start;}
+.type-row:last-child{border-bottom:none;}
+.type-meta-num{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;color:var(--gold);line-height:1;margin-bottom:24px;}
+.type-meta-fam{font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:var(--ivory);margin-bottom:8px;}
+.type-meta-weight{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm);font-weight:400;}
+.type-meta-use{margin-top:24px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold-light);line-height:1.6;}
+.type-d1{font-family:var(--serif);font-weight:300;font-size:120px;line-height:0.92;color:var(--sand);letter-spacing:-0.015em;}
+.type-d1-italic{font-family:var(--serif);font-weight:300;font-style:italic;font-size:120px;line-height:0.92;background:linear-gradient(180deg,#e6d49a 0%,#c8a84b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.01em;}
+.type-body{font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.8;color:var(--ivory);max-width:640px;}
+.type-body em{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold-light);}
+.type-nav{display:flex;gap:40px;flex-wrap:wrap;}
+.type-nav span{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--ivory);padding-bottom:8px;border-bottom:0.5px solid var(--rule);}
+.type-nav span:nth-child(2){color:var(--gold);border-bottom-color:var(--gold);}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ TWO DOORS */
+.architecture{padding:0;background:var(--black);}
+.arch-header{max-width:1280px;margin:0 auto;padding:160px 80px 100px;border-bottom:0.5px solid var(--rule);}
+.doors{display:grid;grid-template-columns:1fr 1fr;border-bottom:0.5px solid var(--rule);}
+.door{position:relative;padding:80px 64px 96px;min-height:680px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;transition:transform 0.6s ease;}
+.door:hover{transform:translateY(-4px);}
+.door-public{background:linear-gradient(155deg,#1b3326 0%,#0e1c14 100%);border-right:0.5px solid var(--rule);}
+.door-public::before{content:'';position:absolute;top:-20%;right:-20%;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(107,140,114,0.15) 0%,transparent 60%);pointer-events:none;}
+.door-private{background:linear-gradient(155deg,#13101a 0%,#06050a 100%);}
+.door-private::before{content:'';position:absolute;top:30%;left:-30%;width:90%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(200,168,75,0.06) 0%,transparent 60%);pointer-events:none;}
+.door > *{position:relative;z-index:1;}
+.door-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;font-weight:400;display:flex;align-items:center;gap:14px;}
+.door-eyebrow-dot{width:6px;height:6px;border-radius:50%;}
+.door-public .door-eyebrow{color:var(--sage);}
+.door-public .door-eyebrow-dot{background:var(--sage);}
+.door-private .door-eyebrow{color:var(--gold);}
+.door-private .door-eyebrow-dot{background:var(--gold);}
+.door-name{font-family:var(--serif);font-weight:300;font-size:64px;line-height:0.95;margin:48px 0 32px;letter-spacing:-0.01em;}
+.door-name em{font-style:italic;}
+.door-public .door-name{color:#dfe5dc;}
+.door-public .door-name em{color:#a8c8b0;}
+.door-private .door-name{color:var(--sand);}
+.door-private .door-name em{color:var(--gold-light);}
+.door-tag{font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;line-height:1.6;margin-bottom:48px;max-width:380px;}
+.door-public .door-tag{color:rgba(168,200,176,0.8);}
+.door-private .door-tag{color:rgba(230,212,154,0.7);}
+.door-attrs{display:flex;flex-direction:column;gap:0;margin-top:auto;border-top:0.5px solid;padding-top:8px;}
+.door-public .door-attrs{border-top-color:rgba(107,140,114,0.2);}
+.door-private .door-attrs{border-top-color:rgba(200,168,75,0.2);}
+.door-attr{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:14px 0;font-size:13px;border-bottom:0.5px solid;align-items:baseline;}
+.door-attr:last-child{border-bottom:none;}
+.door-public .door-attr{border-bottom-color:rgba(107,140,114,0.1);}
+.door-private .door-attr{border-bottom-color:rgba(200,168,75,0.08);}
+.door-attr-key{font-size:9px;letter-spacing:0.3em;text-transform:uppercase;font-weight:400;}
+.door-public .door-attr-key{color:rgba(107,140,114,0.7);}
+.door-private .door-attr-key{color:var(--gold-faint);}
+.door-attr-val{font-weight:300;line-height:1.5;}
+.door-public .door-attr-val{color:#dfe5dc;}
+.door-private .door-attr-val{color:var(--ivory);}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ THREE WORLDS */
+.worlds{padding:160px 80px;background:var(--ink);border-bottom:0.5px solid var(--rule);}
+.worlds-inner{max-width:1280px;margin:0 auto;}
+.worlds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:120px;border:0.5px solid var(--rule);}
+.world-card{padding:48px 40px 56px;border-right:0.5px solid var(--rule);display:flex;flex-direction:column;min-height:560px;position:relative;overflow:hidden;transition:background 0.4s;}
+.world-card:last-child{border-right:none;}
+.world-card:hover{background:rgba(200,168,75,0.015);}
+.world-card-num{font-family:var(--serif);font-style:italic;font-weight:400;font-size:14px;color:var(--gold);margin-bottom:32px;}
+.world-card-title{font-family:var(--serif);font-weight:300;font-size:32px;line-height:1.1;color:var(--sand);margin-bottom:8px;letter-spacing:-0.005em;}
+.world-card-title em{font-style:italic;color:var(--gold-light);}
+.world-card-price{font-family:var(--serif);font-style:italic;font-weight:300;font-size:14px;color:var(--gold-faint);margin-bottom:32px;}
+.world-card-traits{display:flex;flex-direction:column;gap:14px;padding-top:24px;border-top:0.5px solid var(--rule-soft);margin-top:auto;}
+.world-card-trait{display:grid;grid-template-columns:80px 1fr;gap:16px;font-size:12px;align-items:baseline;}
+.world-card-trait-key{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--mute);}
+.world-card-trait-val{color:var(--ivory);font-weight:300;line-height:1.6;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ TREES */
+.trees{padding:160px 80px;background:linear-gradient(180deg,var(--ink) 0%,#0a1a10 100%);border-bottom:0.5px solid var(--rule);position:relative;overflow:hidden;}
+.trees::before{content:'';position:absolute;bottom:0;left:0;right:0;height:60%;background:radial-gradient(ellipse 80% 100% at 50% 100%,rgba(43,80,64,0.4) 0%,transparent 70%);pointer-events:none;}
+.trees-inner{max-width:1280px;margin:0 auto;position:relative;}
+.trees-content{display:grid;grid-template-columns:1fr 1fr;gap:120px;margin-top:80px;align-items:flex-start;}
+.trees-quote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:32px;line-height:1.4;color:var(--sand);padding-left:32px;border-left:1px solid var(--gold);margin-top:48px;}
+.trees-right{display:flex;flex-direction:column;gap:32px;}
+.trees-pillar{padding:32px 0;border-top:0.5px solid var(--rule-soft);}
+.trees-pillar:last-child{border-bottom:0.5px solid var(--rule-soft);}
+.trees-pillar-title{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--gold-light);margin-bottom:8px;}
+.trees-pillar-desc{font-size:14px;color:var(--warm);line-height:1.7;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ EXPERIENCE */
+.experience{padding:160px 80px;background:var(--black);border-bottom:0.5px solid var(--rule);}
+.exp-inner{max-width:1280px;margin:0 auto;}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:100px;border:0.5px solid var(--rule);}
+.exp-cell{padding:48px 32px 56px;border-right:0.5px solid var(--rule);border-bottom:0.5px solid var(--rule);position:relative;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:background 0.4s;}
+.exp-cell:hover{background:rgba(200,168,75,0.02);}
+.exp-cell:nth-child(4n){border-right:none;}
+.exp-cell:nth-child(n+5){border-bottom:none;}
+.exp-cell-num{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--gold-faint);font-weight:400;}
+.exp-cell-word{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1;color:var(--sand);margin-bottom:12px;letter-spacing:-0.005em;}
+.exp-cell-word.italic{font-style:italic;color:var(--gold-light);}
+.exp-cell-def{font-size:11px;color:var(--warm);line-height:1.6;font-family:var(--serif);font-style:italic;}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ CLOSING */
+.closing{padding:200px 80px 100px;background:var(--black);position:relative;overflow:hidden;}
+.closing::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:80px;background:var(--gold);opacity:0.5;}
+.closing-inner{max-width:1280px;margin:0 auto;text-align:center;}
+.closing-eyebrow{font-size:10px;letter-spacing:0.5em;text-transform:uppercase;color:var(--gold);margin-bottom:64px;font-weight:400;}
+.closing-statement{font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.5vw,56px);line-height:1.25;color:var(--sand);max-width:1100px;margin:0 auto 48px;letter-spacing:-0.005em;}
+.closing-statement em{font-style:italic;color:var(--gold-light);}
+.closing-rule{width:80px;height:0.5px;background:var(--gold);margin:80px auto;opacity:0.5;}
+.closing-meta{display:flex;justify-content:space-between;align-items:flex-end;max-width:1100px;margin:0 auto;text-align:left;padding-top:64px;border-top:0.5px solid var(--rule-soft);}
+.closing-label{font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--mute);margin-bottom:16px;font-weight:400;}
+.closing-name{font-family:var(--serif);font-weight:300;font-size:28px;color:var(--sand);line-height:1.2;}
+.closing-name em{font-style:italic;color:var(--gold-light);}
+.closing-by{text-align:right;}
+.closing-logo{font-family:var(--serif);font-weight:400;font-size:32px;color:var(--sand);letter-spacing:0.04em;margin-bottom:8px;}
+.closing-tag{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--warm);}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s cubic-bezier(0.2,0.8,0.2,1),transform 1.2s cubic-bezier(0.2,0.8,0.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ━━━━━━━━━━━━━━━━━━━━━ RESPONSIVE */
+@media(max-width:1100px){
+  .nav{padding:24px 32px;}
+  .statement,.brief,.descent-intro,.descent-recap,.alts,.typography,.worlds,.trees,.experience,.closing{padding-left:40px;padding-right:40px;}
+  .palette,.alts{padding-left:0;padding-right:0;}
+  .palette-header,.alts-inner{padding:0 40px;}
+  .palette-note{padding-left:40px;padding-right:40px;}
+  .palette-grid{grid-template-columns:repeat(3,1fr);}
+  .swatch:nth-child(3){border-right:none;}
+  .swatch:nth-child(n+4){border-top:0.5px solid var(--rule);}
+  .descent-stage-row{grid-template-columns:60px 1fr;}
+  .descent-stage-row > .descent-stage-sense{display:none;}
+  .doors{grid-template-columns:1fr;}
+  .door-public{border-right:none;border-bottom:0.5px solid var(--rule);}
+  .door{padding:56px 40px 64px;}
+  .worlds-grid{grid-template-columns:1fr;}
+  .world-card{border-right:none;border-bottom:0.5px solid var(--rule);}
+  .world-card:last-child{border-bottom:none;}
+  .trees-content{grid-template-columns:1fr;gap:64px;}
+  .exp-grid{grid-template-columns:repeat(2,1fr);}
+  .exp-cell{border-right:0.5px solid var(--rule);border-bottom:0.5px solid var(--rule);}
+  .exp-cell:nth-child(2n){border-right:none;}
+  .exp-cell:nth-child(7),.exp-cell:nth-child(8){border-bottom:none;}
+  .type-row{grid-template-columns:1fr;gap:32px;}
+  .type-d1,.type-d1-italic{font-size:72px;}
+  .brief-grid{grid-template-columns:1fr;}
+  .brief-item{padding:40px 0!important;border-left:none!important;}
+  .closing-meta{flex-direction:column;gap:48px;align-items:flex-start;}
+  .closing-by{text-align:left;}
+  .descent-hud{padding:24px 32px;}
+  .descent-hud-altitude-value{font-size:32px;}
+  .descent-stage-label-name{font-size:32px;}
+  .descent-progress-bar,.descent-progress-stages{width:160px;}
+  .alt-concept{grid-template-columns:1fr;direction:ltr!important;}
+  .alt-concept:nth-child(2n){direction:ltr;}
+  .alt-text{padding:40px;}
+  .alt-stage{min-height:380px;}
+}
+@media(max-width:600px){
+  .nav-meta{display:none;}
+  .hero-title{font-size:64px;}
+  .statement,.brief,.descent-intro,.descent-recap,.alts,.typography,.worlds,.trees,.experience,.closing{padding-top:100px;padding-bottom:100px;}
+  .section-title{font-size:42px;}
+  .door-name{font-size:42px;}
+  .type-d1,.type-d1-italic{font-size:48px;}
+  .motion-word{font-size:54px;padding:0 24px;}
+  .descent-stage-row{grid-template-columns:1fr;}
+  .palette-grid{grid-template-columns:repeat(2,1fr);}
+  .swatch{height:320px;}
+  .descent-hud-coords{display:none;}
+  .descent-progress{display:none;}
+  .alt-name{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-logo">Sansi Africa</div>
+  <div class="nav-meta">Brand Direction · 01</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="cosmos"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ivy Devs presents a vision for</div>
+    <h1 class="hero-title">Sansi<em>Africa</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-tag">A storytelling platform for Africa's most extraordinary properties.<br>Built for discretion. Crafted for legacy.</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-text">Begin the descent</div>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="statement-inner">
+    <div class="statement-label"><span class="statement-label-num">i</span><span>The brief, in her own words</span></div>
+    <blockquote class="statement-quote reveal">
+      <span class="statement-quote-mark">"</span>I want it to scream in a very <em class="italic">sophisticated</em> way — work with me, because I'll make sure I tailor a real estate solution for you.
+    </blockquote>
+    <div class="statement-attr">Sansi · Founder, Sansi Africa · in our first conversation</div>
+  </div>
+</section>
+
+<!-- BRIEF -->
+<section class="brief">
+  <div class="brief-inner">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">ii</span><span>What we heard</span></div>
+    <h2 class="section-title reveal">After fourteen years at the top<br>of African real estate — <em>her own brand.</em></h2>
+    <p class="section-lede reveal">Not a website. A philosophy. Every property has a story. Luxury lives in discretion. The right people, when they land here, should feel they have arrived somewhere made specifically for them.</p>
+    <div class="brief-grid">
+      <div class="brief-item reveal"><span class="brief-item-num serif italic">01</span><div class="brief-item-content"><h3 class="brief-item-title">A brand <em>platform</em>, not a listings site</h3><p class="brief-item-desc">Listings are part of it — but Sansi Africa is the brand container, the editorial voice, the office that does not yet exist in physical form.</p></div></div>
+      <div class="brief-item reveal"><span class="brief-item-num serif italic">02</span><div class="brief-item-content"><h3 class="brief-item-title">Two distinct <em>worlds</em></h3><p class="brief-item-desc">A public collection that can be shown, and an ultra-private office for high-end discretionary property. One brand. Two doors.</p></div></div>
+      <div class="brief-item reveal"><span class="brief-item-num serif italic">03</span><div class="brief-item-content"><h3 class="brief-item-title"><em>Storytelling</em> at the core</h3><p class="brief-item-desc">An 1884 farmhouse. A new 80-unit tower. Naivasha's 500 acres. Each gets the narrative it deserves — built to scale, not artisanal each time.</p></div></div>
+      <div class="brief-item reveal"><span class="brief-item-num serif italic">04</span><div class="brief-item-content"><h3 class="brief-item-title">Geography as <em>content</em></h3><p class="brief-item-desc">Mount Kenya behind a Nanyuki property. The Indian Ocean for Kilifi. Lamu's baobabs. The land is as much the product as what stands on it.</p></div></div>
+      <div class="brief-item reveal"><span class="brief-item-num serif italic">05</span><div class="brief-item-content"><h3 class="brief-item-title">Three audiences, three <em>visual languages</em></h3><p class="brief-item-desc">The $2M–$5M private client. The Kilifi millennial buyer. The Gen Z rental market. Each gets a world. The brand holds them together.</p></div></div>
+      <div class="brief-item reveal"><span class="brief-item-num serif italic">06</span><div class="brief-item-content"><h3 class="brief-item-title">Our Trees, woven in <em>—</em> not as a footnote</h3><p class="brief-item-desc">The urban forest initiative, Friends of Kura Forest, the bypass plantings — stewardship is the emotional spine, not a side page.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESCENT INTRO -->
+<section class="descent-intro">
+  <div class="section-eyebrow"><span class="section-eyebrow-num">iii</span><span>The chosen concept · Live demonstration</span></div>
+  <h2 class="section-title reveal">The <em>Descent</em></h2>
+  <p class="section-lede reveal">From forty thousand feet to a front door. Kenya, experienced from the sky. Scroll through the next five viewports — what you feel is what she will feel.</p>
+  <div class="descent-cta">Continue scrolling <span class="descent-cta-arrow serif italic">→</span></div>
+</section>
+
+<!-- DESCENT 3D INTERACTIVE DEMO -->
+<section class="descent-demo" id="descentDemo">
+  <div class="descent-stage-area">
+    <canvas id="descentScene"></canvas>
+    <div class="descent-vignette"></div>
+    <div class="descent-grain"></div>
+    <div class="descent-hud">
+      <div class="descent-hud-top">
+        <div class="descent-hud-altitude">
+          <div class="descent-hud-altitude-label">Altitude</div>
+          <div class="descent-hud-altitude-value" id="altValue">12,000</div>
+          <div class="descent-hud-altitude-unit">metres · descending</div>
+        </div>
+        <div class="descent-hud-coords">
+          <div class="descent-hud-coords-line"><span>LAT</span>−1.286389°</div>
+          <div class="descent-hud-coords-line"><span>LNG</span>36.817223°</div>
+          <div class="descent-hud-coords-line"><span>LOC</span>Nairobi · KE</div>
+        </div>
+      </div>
+      <div class="descent-hud-bottom">
+        <div class="descent-stage-label" id="stageLabel">
+          <div class="descent-stage-label-roman">i</div>
+          <div class="descent-stage-label-name serif">Above the <em>clouds</em></div>
+          <div class="descent-stage-label-sub">The site opens in silence above cloud cover. Soft light, diffused.</div>
+        </div>
+        <div class="descent-progress">
+          <div class="descent-progress-label">The journey</div>
+          <div class="descent-progress-bar"><div class="descent-progress-fill" id="progressFill"></div></div>
+          <div class="descent-progress-stages" id="progressStages">
+            <span class="active">i</span><span>ii</span><span>iii</span><span>iv</span><span>v</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESCENT RECAP -->
+<section class="descent-recap">
+  <div class="descent-recap-inner">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">iii.b</span><span>The five stages, in detail</span></div>
+    <h2 class="section-title reveal">A film that <em>plays</em> as you scroll</h2>
+    <div class="descent-stages-list">
+      <div class="descent-stage-row reveal">
+        <div class="descent-stage-roman serif italic">i</div>
+        <div>
+          <div class="descent-stage-time">00:00 — Above the clouds</div>
+          <h4 class="descent-stage-name">Arrival in <em>silence</em></h4>
+          <p class="descent-stage-desc">Soft light through white. The Sansi Africa name appears in gold — carved, not animated — then dissolves as you begin to scroll. The first thing the site asks for is your patience.</p>
+        </div>
+        <p class="descent-stage-sense">The feeling of stepping onto a long-haul flight that is taking you somewhere extraordinary.</p>
+      </div>
+      <div class="descent-stage-row reveal">
+        <div class="descent-stage-roman serif italic">ii</div>
+        <div>
+          <div class="descent-stage-time">00:08 — The country below</div>
+          <h4 class="descent-stage-name">Kenya, from <em>altitude</em></h4>
+          <p class="descent-stage-desc">Clouds part. Not a satellite map — a stylised 3D rendering of the landscape. Rift Valley escarpment. The lakes. The plateau.</p>
+        </div>
+        <p class="descent-stage-sense">The moment a plane breaks through cloud and the ground reveals itself for the first time.</p>
+      </div>
+      <div class="descent-stage-row reveal">
+        <div class="descent-stage-roman serif italic">iii</div>
+        <div>
+          <div class="descent-stage-time">00:14 — Into the city, or the wild</div>
+          <h4 class="descent-stage-name">The <em>branch</em></h4>
+          <p class="descent-stage-desc">The descent splits based on where you are going. Nairobi's skyline rises. Or Kilifi's mangroves and creek. Or Nanyuki and the snowcap of Mount Kenya.</p>
+        </div>
+        <p class="descent-stage-sense">That particular thrill of recognising exactly where you are from the air.</p>
+      </div>
+      <div class="descent-stage-row reveal">
+        <div class="descent-stage-roman serif italic">iv</div>
+        <div>
+          <div class="descent-stage-time">00:21 — The arrival</div>
+          <h4 class="descent-stage-name">A gate. An <em>entrance.</em></h4>
+          <p class="descent-stage-desc">You land at the edge of a property — the 1884 farmhouse, the Naivasha estate, the Riverside tower. The 3D environment gives way to the listing. One continuous journey.</p>
+        </div>
+        <p class="descent-stage-sense">The satisfaction of arrival after a long and beautiful journey.</p>
+      </div>
+      <div class="descent-stage-row reveal">
+        <div class="descent-stage-roman serif italic">v</div>
+        <div>
+          <div class="descent-stage-time">00:30 — The garden</div>
+          <h4 class="descent-stage-name">Where the <em>trees</em> live</h4>
+          <p class="descent-stage-desc">On the brand pages — About, Our Trees, philosophy — the environment settles into a deep canopy. African trees rendered in 3D: fig, acacia, baobab. The soul of the brand made visible.</p>
+        </div>
+        <p class="descent-stage-sense">The stillness of standing under a very old tree.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALTERNATE CONCEPTS -->
+<section class="alts">
+  <div class="alts-inner">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">iv</span><span>Alternate concepts · Each one buildable</span></div>
+    <h2 class="section-title reveal">Other directions we <em>explored</em></h2>
+    <p class="section-lede reveal">Three more concepts from the proposal — each a distinct emotional register. Hover, click, drag. These are working sketches, not just descriptions.</p>
+  </div>
+
+  <div class="alts-grid">
+
+    <!-- ALT 1: NIGHT SKY -->
+    <div class="alt-concept">
+      <div class="alt-stage alt-night">
+        <canvas id="nightCanvas"></canvas>
+        <div class="alt-stage-hint serif italic" id="nightHint">Hover the constellations</div>
+        <div class="alt-stage-label">Concept E · The Kenyan Night Sky</div>
+      </div>
+      <div class="alt-text">
+        <div class="alt-num serif italic">Alternate · i</div>
+        <h3 class="alt-name serif">The Kenyan<br><em>Night Sky</em></h3>
+        <p class="alt-desc">Pure darkness. Then stars. Each constellation is a region — Nairobi, Kilifi, Nanyuki, Lamu, Naivasha. Hover one, the stars connect, the region glows. The navigation is not a menu. It is a sky you already know how to read.</p>
+        <div class="alt-meta">
+          <div class="alt-meta-row"><span class="alt-meta-key">Tone</span><span class="alt-meta-val">Quiet, vast, weighted with intent</span></div>
+          <div class="alt-meta-row"><span class="alt-meta-key">Motion</span><span class="alt-meta-val">Weightless until descent</span></div>
+          <div class="alt-meta-row"><span class="alt-meta-key">Best for</span><span class="alt-meta-val">A discreet brand that whispers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALT 2: TIDE -->
+    <div class="alt-concept">
+      <div class="alt-stage alt-tide">
+        <canvas id="tideCanvas"></canvas>
+        <div class="alt-stage-hint serif italic">Drag to control the tide</div>
+        <div class="alt-stage-label">Concept F · The Tide</div>
+      </div>
+      <div class="alt-text">
+        <div class="alt-num serif italic">Alternate · ii</div>
+        <h3 class="alt-name serif">The<br><em>Tide</em></h3>
+        <p class="alt-desc">A Kenyan coastline. The tide moves as you scroll. The public collection lives on the sunlit shore — accessible, beautifully presented. The Private Office exists further out, only revealed at the lowest tide. Discretion expressed in water and sand.</p>
+        <div class="alt-meta">
+          <div class="alt-meta-row"><span class="alt-meta-key">Tone</span><span class="alt-meta-val">Rhythmic, coastal, deliberate</span></div>
+          <div class="alt-meta-row"><span class="alt-meta-key">Motion</span><span class="alt-meta-val">Tidal, never arbitrary</span></div>
+          <div class="alt-meta-row"><span class="alt-meta-key">Best for</span><span class="alt-meta-val">A coast-led brand identity</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALT 3: LIVING MAP -->
+    <div class="alt-concept">
+      <div class="alt-stage alt-map">
+        <svg id="mapSvg" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="alt-stage-hint serif italic">Hover regions to enter</div>
+        <div class="alt-stage-label">Concept D · The Living Map</div>
+      </div>
+      <div class="alt-text">
+        <div class="alt-num serif italic">Alternate · iii</div>
+        <h3 class="alt-name serif">The Living<br><em>Map</em></h3>
+        <p class="alt-desc">Kenya as the homepage. Every region where Sansi works, alive and explorable. Click Kilifi — descend into the coastal world. Click Nanyuki — Mount Kenya fills the screen. Exploring the work is exploring the country itself.</p>
+        <div class="alt-meta">
+          <div class="alt-meta-row"><span class="alt-meta-key">Tone</span><span class="alt-meta-val">Cartographic, exploratory, confident</span></div>
+          <div class="alt-meta-row"><span class="alt-meta-key">Motion</span><span class="alt-meta-val">Atlas-like, navigable</span></div>
+          <div class="alt-meta-row"><span class="alt-meta-key">Best for</span><span class="alt-meta-val">A geography-first identity</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MOTION STRIP -->
+<section class="motion">
+  <div class="motion-track">
+    <span class="motion-word">Cinematic</span><div class="motion-dot"></div>
+    <span class="motion-word italic">Unhurried</span><div class="motion-dot"></div>
+    <span class="motion-word outline">Editorial</span><div class="motion-dot"></div>
+    <span class="motion-word italic">Discreet</span><div class="motion-dot"></div>
+    <span class="motion-word">Story-driven</span><div class="motion-dot"></div>
+    <span class="motion-word italic">Never rushed</span><div class="motion-dot"></div>
+    <span class="motion-word outline">Sophisticated</span><div class="motion-dot"></div>
+    <span class="motion-word">Cinematic</span><div class="motion-dot"></div>
+    <span class="motion-word italic">Unhurried</span><div class="motion-dot"></div>
+    <span class="motion-word outline">Editorial</span><div class="motion-dot"></div>
+    <span class="motion-word italic">Discreet</span><div class="motion-dot"></div>
+    <span class="motion-word">Story-driven</span><div class="motion-dot"></div>
+    <span class="motion-word italic">Never rushed</span><div class="motion-dot"></div>
+    <span class="motion-word outline">Sophisticated</span><div class="motion-dot"></div>
+  </div>
+</section>
+
+<!-- PALETTE -->
+<section class="palette">
+  <div class="palette-header">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">v</span><span>The colour story</span></div>
+    <h2 class="section-title reveal">A palette drawn from <em>place</em></h2>
+    <p class="section-lede reveal">Every colour from the Kenyan landscape — the depth of the night sky, the warmth of red earth, the stillness of old gold, the quiet of deep forest. Nothing invented. Everything earned.</p>
+  </div>
+  <div class="palette-grid">
+    <div class="swatch s-night"><div class="swatch-top"><span class="swatch-num serif italic">01</span></div><div><div class="swatch-name serif">Deep Night</div><div class="swatch-hex">#06050A</div><div class="swatch-role">Primary background</div></div></div>
+    <div class="swatch s-ink"><div class="swatch-top"><span class="swatch-num serif italic">02</span></div><div><div class="swatch-name serif">Altitude</div><div class="swatch-hex">#0C0A10</div><div class="swatch-role">Surfaces &amp; depth</div></div></div>
+    <div class="swatch s-gold"><div class="swatch-top"><span class="swatch-num serif italic">03</span></div><div><div class="swatch-name serif">Ancient Gold</div><div class="swatch-hex">#C8A84B</div><div class="swatch-role">Trust, heritage, intent</div></div></div>
+    <div class="swatch s-terra"><div class="swatch-top"><span class="swatch-num serif italic">04</span></div><div><div class="swatch-name serif">Red Earth</div><div class="swatch-hex">#B8522E</div><div class="swatch-role">Warmth, land, Kenya</div></div></div>
+    <div class="swatch s-forest"><div class="swatch-top"><span class="swatch-num serif italic">05</span></div><div><div class="swatch-name serif">Canopy</div><div class="swatch-hex">#1B3326</div><div class="swatch-role">Our Trees, depth, stewardship</div></div></div>
+    <div class="swatch s-sand"><div class="swatch-top"><span class="swatch-num serif italic">06</span></div><div><div class="swatch-name serif">Lamu Sand</div><div class="swatch-hex">#F2EDE3</div><div class="swatch-role">Primary text, light, clarity</div></div></div>
+  </div>
+  <div class="palette-note">
+    <span>Six colours · No more</span>
+    <span class="palette-note-detail">Restraint is the discipline of luxury.</span>
+    <span>Hex values final</span>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section class="typography">
+  <div class="type-inner">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">vi</span><span>Typography</span></div>
+    <h2 class="section-title reveal">Words as <em>architecture</em></h2>
+    <p class="section-lede reveal">Two typefaces. Cormorant Garamond for the soul of the brand. Jost for the structure that holds it all in place.</p>
+    <div class="type-spec">
+      <div class="type-row reveal">
+        <div><div class="type-meta-num serif italic">i</div><div class="type-meta-fam">Cormorant Garamond</div><div class="type-meta-weight">Light · 300</div><div class="type-meta-use">Display · property names · section headers</div></div>
+        <div class="type-d1 serif">Naivasha</div>
+      </div>
+      <div class="type-row reveal">
+        <div><div class="type-meta-num serif italic">ii</div><div class="type-meta-fam">Cormorant Garamond</div><div class="type-meta-weight">Light Italic · 300</div><div class="type-meta-use">Pull quotes · taglines · the soul made visible</div></div>
+        <div class="type-d1-italic serif">the soul of the property</div>
+      </div>
+      <div class="type-row reveal">
+        <div><div class="type-meta-num serif italic">iii</div><div class="type-meta-fam">Jost</div><div class="type-meta-weight">Light · 300</div><div class="type-meta-use">Body copy · property descriptions · long-form storytelling</div></div>
+        <p class="type-body">Set on five hundred acres of Rift Valley floor, this property has been part of the Kenyan landscape since 1938. The acacia and wild fig trees lining the eastern boundary have stood longer than any structure on the land. <em>What you are acquiring is not merely a title deed — it is a responsibility to a very particular piece of the continent.</em></p>
+      </div>
+      <div class="type-row reveal">
+        <div><div class="type-meta-num serif italic">iv</div><div class="type-meta-fam">Jost</div><div class="type-meta-weight">Regular · 400 · Tracked</div><div class="type-meta-use">Navigation · labels · UI · the quiet structure</div></div>
+        <nav class="type-nav"><span>The collection</span><span>Private office</span><span>Our trees</span><span>About</span><span>Contact</span></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO DOORS -->
+<section class="architecture">
+  <div class="arch-header">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">vii</span><span>Platform architecture</span></div>
+    <h2 class="section-title reveal">One brand. <em>Two doors.</em></h2>
+    <p class="section-lede reveal">A visitor arrives at sansi.africa and experiences the brand first. From there, they are guided toward the arm relevant to them. Discretion as architecture.</p>
+  </div>
+  <div class="doors">
+    <div class="door door-public">
+      <div>
+        <div class="door-eyebrow"><span class="door-eyebrow-dot"></span>The first door</div>
+        <h3 class="door-name serif">The<br><em>Collection</em></h3>
+        <p class="door-tag">Story-driven listings that can be shown. Public. Open. Editorial. The face of Sansi Africa to the world.</p>
+      </div>
+      <div class="door-attrs">
+        <div class="door-attr"><span class="door-attr-key">Tone</span><span class="door-attr-val">Cinematic, dynamic, story-driven</span></div>
+        <div class="door-attr"><span class="door-attr-key">Motion</span><span class="door-attr-val">Scroll-triggered reveals · transitions</span></div>
+        <div class="door-attr"><span class="door-attr-key">Includes</span><span class="door-attr-val">Rentals · Kilifi · Riverside · agent-submitted stock</span></div>
+        <div class="door-attr"><span class="door-attr-key">Listings</span><span class="door-attr-val">Full narrative pages · PDF brochure · video</span></div>
+      </div>
+    </div>
+    <div class="door door-private">
+      <div>
+        <div class="door-eyebrow"><span class="door-eyebrow-dot"></span>The second door</div>
+        <h3 class="door-name serif">The Private<br><em>Office</em></h3>
+        <p class="door-tag">No prices. No addresses. No names. Invitation-only. Discretion as the product, not a feature.</p>
+      </div>
+      <div class="door-attrs">
+        <div class="door-attr"><span class="door-attr-key">Tone</span><span class="door-attr-val">Editorial · Wallpaper* meets a private members club</span></div>
+        <div class="door-attr"><span class="door-attr-key">Motion</span><span class="door-attr-val">Slow, deliberate · nothing rushes</span></div>
+        <div class="door-attr"><span class="door-attr-key">Access</span><span class="door-attr-val">Passphrase-gated · not publicly indexed</span></div>
+        <div class="door-attr"><span class="door-attr-key">Listings</span><span class="door-attr-val">Atmospheric prose · sold-property teasers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE WORLDS -->
+<section class="worlds">
+  <div class="worlds-inner">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">viii</span><span>Three audiences · Three visual languages</span></div>
+    <h2 class="section-title reveal">One identity. <em>Three worlds.</em></h2>
+    <p class="section-lede reveal">The Muthaiga $5M buyer, the Kilifi millennial, and the Gen Z renter cannot be served by the same design. Each gets its own world.</p>
+    <div class="worlds-grid">
+      <div class="world-card">
+        <div class="world-card-num serif italic">i</div>
+        <h3 class="world-card-title serif">The Private<br><em>Collection</em></h3>
+        <p class="world-card-price serif italic">$2M – $5M · 30s, 40s, 50s</p>
+        <div class="world-card-traits">
+          <div class="world-card-trait"><span class="world-card-trait-key">Tone</span><span class="world-card-trait-val">Editorial. Wallpaper* meets a private members club.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Motion</span><span class="world-card-trait-val">Slow and deliberate. Nothing shouts.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Colour</span><span class="world-card-trait-val">Deep neutrals · stone, warm black, aged gold.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Voice</span><span class="world-card-trait-val">Long-form atmospheric prose.</span></div>
+        </div>
+      </div>
+      <div class="world-card">
+        <div class="world-card-num serif italic">ii</div>
+        <h3 class="world-card-title serif">Kilifi &<br><em>the millennial</em></h3>
+        <p class="world-card-price serif italic">KES 10M – 20M · Aspirational</p>
+        <div class="world-card-traits">
+          <div class="world-card-trait"><span class="world-card-trait-key">Tone</span><span class="world-card-trait-val">Adventure meets design-forward. A boutique travel brand applied to land.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Motion</span><span class="world-card-trait-val">Dynamic but clean. Scroll reveals.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Colour</span><span class="world-card-trait-val">Warm earth meets ocean blue · terracotta, sand, deep teal.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Voice</span><span class="world-card-trait-val">Shorter. Punchier. Emotional.</span></div>
+        </div>
+      </div>
+      <div class="world-card">
+        <div class="world-card-num serif italic">iii</div>
+        <h3 class="world-card-title serif">Rentals &<br><em>Gen Z</em></h3>
+        <p class="world-card-price serif italic">Monthly · Urban · Digital-native</p>
+        <div class="world-card-traits">
+          <div class="world-card-trait"><span class="world-card-trait-key">Tone</span><span class="world-card-trait-val">Fresh, energetic. Confident without trying.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Motion</span><span class="world-card-trait-val">Fast. Snappy. Micro-interactions everywhere.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Colour</span><span class="world-card-trait-val">Bold accents on clean white or dark · African textile motifs.</span></div>
+          <div class="world-card-trait"><span class="world-card-trait-key">Voice</span><span class="world-card-trait-val">Almost no words. Visuals carry it.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREES -->
+<section class="trees">
+  <div class="trees-inner">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">ix</span><span>The emotional spine</span></div>
+    <h2 class="section-title reveal">Our Trees<br>is not a <em>side page.</em></h2>
+    <div class="trees-content">
+      <div>
+        <p class="section-lede">It is the reason any of this matters. The bypass plantings. Kura Forest. The energy work. Stewardship — not transaction — sits at the centre of how Sansi Africa practises real estate.</p>
+        <p class="trees-quote serif italic">The thing that will still be here long after the deal is done.</p>
+      </div>
+      <div class="trees-right">
+        <div class="trees-pillar"><h4 class="trees-pillar-title serif">Friends of Kura Forest</h4><p class="trees-pillar-desc">Conservation work. Mapped on the platform. Named, located, ongoing — not relegated to a press release.</p></div>
+        <div class="trees-pillar"><h4 class="trees-pillar-title serif">The bypass plantings</h4><p class="trees-pillar-desc">Trees along the Nairobi bypass. The work that runs beneath the work. Visible to anyone willing to look.</p></div>
+        <div class="trees-pillar"><h4 class="trees-pillar-title serif">Energy &amp; advisory</h4><p class="trees-pillar-desc">The practice that informs how Sansi reads a property — what a place wants to be, what it asks of you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="exp-inner">
+    <div class="section-eyebrow"><span class="section-eyebrow-num">x</span><span>The experience, in eight words</span></div>
+    <h2 class="section-title reveal">How it should <em>feel</em><br>when she leaves the site</h2>
+    <div class="exp-grid">
+      <div class="exp-cell"><span class="exp-cell-num serif italic">01</span><div><div class="exp-cell-word serif">Cinematic</div><p class="exp-cell-def">A film, not a brochure.</p></div></div>
+      <div class="exp-cell"><span class="exp-cell-num serif italic">02</span><div><div class="exp-cell-word serif italic">Discreet</div><p class="exp-cell-def">The opposite of broadcast.</p></div></div>
+      <div class="exp-cell"><span class="exp-cell-num serif italic">03</span><div><div class="exp-cell-word serif">Editorial</div><p class="exp-cell-def">Like the best magazines you keep.</p></div></div>
+      <div class="exp-cell"><span class="exp-cell-num serif italic">04</span><div><div class="exp-cell-word serif italic">Unhurried</div><p class="exp-cell-def">Time is the privilege.</p></div></div>
+      <div class="exp-cell"><span class="exp-cell-num serif italic">05</span><div><div class="exp-cell-word serif">Sophisticated</div><p class="exp-cell-def">Without ever announcing it.</p></div></div>
+      <div class="exp-cell"><span class="exp-cell-num serif italic">06</span><div><div class="exp-cell-word serif italic">Rooted</div><p class="exp-cell-def">In land, in place, in story.</p></div></div>
+      <div class="exp-cell"><span class="exp-cell-num serif italic">07</span><div><div class="exp-cell-word serif">Considered</div><p class="exp-cell-def">Every detail, on purpose.</p></div></div>
+      <div class="exp-cell"><span class="exp-cell-num serif italic">08</span><div><div class="exp-cell-word serif italic">Singular</div><p class="exp-cell-def">Unlike anything in the market.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-inner">
+    <div class="closing-eyebrow">In summary</div>
+    <p class="closing-statement serif">
+      Most clients come to us and say <em>I need a website.</em><br>
+      You came to us and described <em>a world.</em><br>
+      We are going to build it.
+    </p>
+    <div class="closing-rule"></div>
+    <div class="closing-meta">
+      <div>
+        <div class="closing-label">Prepared for</div>
+        <div class="closing-name serif">Sansi · Founder<br><em>Sansi Africa</em></div>
+      </div>
+      <div class="closing-by">
+        <div class="closing-label">Prepared by</div>
+        <div class="closing-logo serif">Ivy Devs</div>
+        <div class="closing-tag">ivy-dev.com · Nairobi · Boston</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Helpers */
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const smoothstep=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+
+/* ━━━━━━━━━━━━━━━━━━━━━ HERO COSMOS */
+(function(){
+  const canvas=document.getElementById('cosmos');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x06050a,0.0008);
+  const camera=new THREE.PerspectiveCamera(70,window.innerWidth/window.innerHeight,0.1,2000);
+  camera.position.z=1;
+  function makeStars(count,size,radius,color,opacity){
+    const geom=new THREE.BufferGeometry();
+    const pos=new Float32Array(count*3),col=new Float32Array(count*3);
+    const c=new THREE.Color(color);
+    for(let i=0;i<count;i++){
+      const t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1),r=radius*(0.6+Math.random()*0.4);
+      pos[i*3]=r*Math.sin(p)*Math.cos(t);pos[i*3+1]=r*Math.sin(p)*Math.sin(t);pos[i*3+2]=r*Math.cos(p);
+      const tint=Math.random();
+      if(tint<0.7){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+      else if(tint<0.92){col[i*3]=0.95;col[i*3+1]=0.85;col[i*3+2]=0.55;}
+      else{col[i*3]=1;col[i*3+1]=1;col[i*3+2]=1;}
+    }
+    geom.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    geom.setAttribute('color',new THREE.BufferAttribute(col,3));
+    return new THREE.Points(geom,new THREE.PointsMaterial({size,vertexColors:true,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true}));
+  }
+  const s1=makeStars(2400,1.2,800,0xe6d49a,0.85);
+  const s2=makeStars(1400,0.6,500,0xf2ede3,0.6);
+  const s3=makeStars(800,2.4,1100,0xc8a84b,0.5);
+  scene.add(s1,s2,s3);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(380,420,128),new THREE.MeshBasicMaterial({color:0xc8a84b,transparent:true,opacity:0.05,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+  ring.rotation.x=Math.PI/2.2;scene.add(ring);
+  let mouse={x:0,y:0};
+  window.addEventListener('mousemove',(e)=>{mouse.x=(e.clientX/window.innerWidth-0.5)*2;mouse.y=(e.clientY/window.innerHeight-0.5)*2;});
+  let scroll=0;
+  window.addEventListener('scroll',()=>{scroll=window.scrollY;});
+  function animate(t){
+    t*=0.0001;
+    s1.rotation.y=t*0.06+mouse.x*0.05;s1.rotation.x=mouse.y*0.05;
+    s2.rotation.y=-t*0.04+mouse.x*0.03;s2.rotation.x=-t*0.02;
+    s3.rotation.y=t*0.02;ring.rotation.z=t*0.1;
+    camera.position.z=1+scroll*0.0008;
+    renderer.render(scene,camera);
+    requestAnimationFrame(animate);
+  }
+  animate(0);
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━ DESCENT 3D — SCROLL-DRIVEN */
+(function(){
+  const canvas=document.getElementById('descentScene');
+  const demoSection=document.getElementById('descentDemo');
+  if(!canvas||!demoSection)return;
+
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  let w=window.innerWidth,h=window.innerHeight;
+  renderer.setSize(w,h,false);
+
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x06050a);
+  scene.fog=new THREE.FogExp2(0x06050a,0.0006);
+
+  const camera=new THREE.PerspectiveCamera(55,w/h,1,15000);
+  camera.position.set(0,2400,400);
+  camera.lookAt(0,1500,-200);
+
+  /* LIGHTING */
+  scene.add(new THREE.AmbientLight(0x4a4030,0.4));
+  const sun=new THREE.DirectionalLight(0xffd699,1.2);
+  sun.position.set(-300,400,200);
+  scene.add(sun);
+  const fill=new THREE.DirectionalLight(0xc8a84b,0.6);
+  fill.position.set(200,150,-100);
+  scene.add(fill);
+
+  /* SUN DISC — visible at horizon */
+  const sunDisc=new THREE.Mesh(
+    new THREE.CircleGeometry(140,64),
+    new THREE.MeshBasicMaterial({color:0xc8a84b,transparent:true,opacity:0.7})
+  );
+  sunDisc.position.set(0,250,-3000);
+  scene.add(sunDisc);
+  const sunGlow=new THREE.Mesh(
+    new THREE.CircleGeometry(380,64),
+    new THREE.MeshBasicMaterial({color:0xc8a84b,transparent:true,opacity:0.15,blending:THREE.AdditiveBlending})
+  );
+  sunGlow.position.set(0,250,-2999);
+  scene.add(sunGlow);
+
+  /* STARS */
+  function makeStars(count,size,radius,color){
+    const geom=new THREE.BufferGeometry();
+    const pos=new Float32Array(count*3),col=new Float32Array(count*3);
+    const c=new THREE.Color(color);
+    for(let i=0;i<count;i++){
+      const t=Math.random()*Math.PI*2;
+      const p=Math.acos(2*Math.random()-1);
+      const r=radius*(0.7+Math.random()*0.3);
+      pos[i*3]=r*Math.sin(p)*Math.cos(t);
+      pos[i*3+1]=Math.abs(r*Math.sin(p)*Math.sin(t))*0.7+1500;
+      pos[i*3+2]=r*Math.cos(p);
+      const tint=Math.random();
+      if(tint<0.7){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+      else if(tint<0.92){col[i*3]=0.95;col[i*3+1]=0.85;col[i*3+2]=0.55;}
+      else{col[i*3]=1;col[i*3+1]=1;col[i*3+2]=1;}
+    }
+    geom.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    geom.setAttribute('color',new THREE.BufferAttribute(col,3));
+    return new THREE.Points(geom,new THREE.PointsMaterial({
+      size,vertexColors:true,transparent:true,opacity:0.9,
+      blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true
+    }));
+  }
+  const stars=makeStars(1800,3,5000,0xe6d49a);
+  scene.add(stars);
+
+  /* CLOUDS — translucent layered planes */
+  const cloudGroup=new THREE.Group();
+  const cloudTex=(()=>{
+    const c=document.createElement('canvas');c.width=256;c.height=256;
+    const ctx=c.getContext('2d');
+    const g=ctx.createRadialGradient(128,128,0,128,128,128);
+    g.addColorStop(0,'rgba(220,210,200,0.85)');
+    g.addColorStop(0.4,'rgba(180,170,160,0.4)');
+    g.addColorStop(1,'rgba(180,170,160,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,256,256);
+    return new THREE.CanvasTexture(c);
+  })();
+  for(let i=0;i<140;i++){
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({
+      map:cloudTex,transparent:true,opacity:0,
+      blending:THREE.NormalBlending,depthWrite:false
+    }));
+    const radius=600+Math.random()*1800;
+    const angle=Math.random()*Math.PI*2;
+    sprite.position.set(
+      Math.cos(angle)*radius,
+      1100+Math.random()*350,
+      -Math.sin(angle)*radius - 200
+    );
+    const s=400+Math.random()*500;
+    sprite.scale.set(s,s*0.6,1);
+    cloudGroup.add(sprite);
+  }
+  scene.add(cloudGroup);
+
+  /* TERRAIN — procedural mountains */
+  const TERRAIN_SIZE=12000;
+  const TERRAIN_SEG=160;
+  const terrainGeom=new THREE.PlaneGeometry(TERRAIN_SIZE,TERRAIN_SIZE,TERRAIN_SEG,TERRAIN_SEG);
+  terrainGeom.rotateX(-Math.PI/2);
+  const tPos=terrainGeom.attributes.position.array;
+  for(let i=0;i<tPos.length;i+=3){
+    const x=tPos[i],z=tPos[i+2];
+    let y=0;
+    y+=Math.sin(x*0.0008)*Math.cos(z*0.0008)*420;
+    y+=Math.sin(x*0.0022+1.7)*Math.cos(z*0.0022+0.8)*180;
+    y+=Math.sin(x*0.006)*Math.cos(z*0.006)*60;
+    y+=Math.sin(x*0.018+z*0.018)*18;
+    // Ridge near horizon
+    const ridgeMask=Math.exp(-(z+1500)*(z+1500)/800000);
+    y+=ridgeMask*220;
+    tPos[i+1]=y;
+  }
+  terrainGeom.attributes.position.needsUpdate=true;
+  terrainGeom.computeVertexNormals();
+
+  /* Vertex colors for terrain — gold rim, forest below, earth highlights */
+  const terrainColors=new Float32Array(tPos.length);
+  for(let i=0;i<tPos.length;i+=3){
+    const y=tPos[i+1];
+    const t=clamp((y+200)/600,0,1);
+    let r,g,b;
+    if(t<0.2){r=0.06;g=0.10;b=0.07;}
+    else if(t<0.55){const k=(t-0.2)/0.35;r=0.06+k*0.09;g=0.10+k*0.10;b=0.07+k*0.05;}
+    else if(t<0.85){const k=(t-0.55)/0.30;r=0.15+k*0.30;g=0.20+k*0.18;b=0.12+k*0.05;}
+    else{const k=(t-0.85)/0.15;r=0.45+k*0.35;g=0.38+k*0.28;b=0.17+k*0.05;}
+    terrainColors[i]=r;terrainColors[i+1]=g;terrainColors[i+2]=b;
+  }
+  terrainGeom.setAttribute('color',new THREE.BufferAttribute(terrainColors,3));
+  const terrainMat=new THREE.MeshLambertMaterial({
+    vertexColors:true,flatShading:true,
+    transparent:true,opacity:0
+  });
+  const terrain=new THREE.Mesh(terrainGeom,terrainMat);
+  terrain.position.y=-100;
+  scene.add(terrain);
+
+  /* CITY — Nairobi skyline emerging */
+  const cityGroup=new THREE.Group();
+  const cityWindows=[];
+  const buildingMat=new THREE.MeshLambertMaterial({color:0x14110d,transparent:true,opacity:0,flatShading:true});
+  for(let i=0;i<70;i++){
+    const w=14+Math.random()*32;
+    const bh=80+Math.random()*340;
+    const d=14+Math.random()*32;
+    const angle=Math.random()*Math.PI*0.7-Math.PI*0.35;
+    const dist=180+Math.random()*340;
+    const x=Math.cos(angle)*dist;
+    const z=-700-Math.sin(angle)*dist*0.7-Math.random()*200;
+    const b=new THREE.Mesh(new THREE.BoxGeometry(w,bh,d),buildingMat);
+    b.position.set(x,bh/2,z);
+    cityGroup.add(b);
+    /* Window glow — single emissive plane on the front */
+    if(Math.random()>0.25){
+      const winGeom=new THREE.PlaneGeometry(w*0.85,bh*0.85);
+      const winMat=new THREE.MeshBasicMaterial({
+        color:0xc8a84b,transparent:true,opacity:0,
+        blending:THREE.AdditiveBlending,depthWrite:false
+      });
+      const win=new THREE.Mesh(winGeom,winMat);
+      win.position.set(x,bh/2,z+d/2+0.5);
+      cityGroup.add(win);
+      cityWindows.push(win);
+    }
+  }
+  scene.add(cityGroup);
+
+  /* PROPERTY GATE — final destination */
+  const gateGroup=new THREE.Group();
+  const stoneMat=new THREE.MeshLambertMaterial({
+    color:0x6b5a3a,transparent:true,opacity:0,flatShading:true
+  });
+  const goldMat=new THREE.MeshBasicMaterial({
+    color:0xc8a84b,transparent:true,opacity:0
+  });
+  /* Two pillars */
+  const pillarGeom=new THREE.BoxGeometry(14,90,14);
+  const left=new THREE.Mesh(pillarGeom,stoneMat);
+  left.position.set(-42,45,-220);
+  gateGroup.add(left);
+  const right=new THREE.Mesh(pillarGeom,stoneMat);
+  right.position.set(42,45,-220);
+  gateGroup.add(right);
+  /* Pillar caps */
+  const capGeom=new THREE.BoxGeometry(20,8,20);
+  const capL=new THREE.Mesh(capGeom,stoneMat);capL.position.set(-42,94,-220);gateGroup.add(capL);
+  const capR=new THREE.Mesh(capGeom,stoneMat);capR.position.set(42,94,-220);gateGroup.add(capR);
+  /* Beam between */
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(100,4,8),goldMat);
+  beam.position.set(0,98,-220);
+  gateGroup.add(beam);
+  /* Ground glow path */
+  const path=new THREE.Mesh(
+    new THREE.PlaneGeometry(80,400),
+    new THREE.MeshBasicMaterial({color:0xc8a84b,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false})
+  );
+  path.rotation.x=-Math.PI/2;
+  path.position.set(0,0.5,-50);
+  gateGroup.add(path);
+  scene.add(gateGroup);
+
+  /* TREES — appear at the very end (the garden) */
+  const treeGroup=new THREE.Group();
+  const trunkMat=new THREE.MeshLambertMaterial({color:0x2a1f10,transparent:true,opacity:0});
+  const leafMat=new THREE.MeshLambertMaterial({color:0x2a4030,transparent:true,opacity:0,flatShading:true});
+  for(let i=0;i<24;i++){
+    const tree=new THREE.Group();
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(2,3,30,8),trunkMat);
+    trunk.position.y=15;
+    tree.add(trunk);
+    const leaves=new THREE.Mesh(new THREE.SphereGeometry(18,12,8),leafMat);
+    leaves.position.y=42;
+    leaves.scale.y=0.6;
+    tree.add(leaves);
+    const angle=Math.random()*Math.PI*2;
+    const dist=120+Math.random()*180;
+    tree.position.set(Math.cos(angle)*dist,0,-300+Math.sin(angle)*dist*0.5);
+    tree.scale.setScalar(0.6+Math.random()*0.7);
+    treeGroup.add(tree);
+  }
+  scene.add(treeGroup);
+
+  /* ATMOSPHERIC PARTICLES — drift past camera in lower altitudes */
+  const dustGeom=new THREE.BufferGeometry();
+  const dustCount=300;
+  const dustPos=new Float32Array(dustCount*3);
+  for(let i=0;i<dustCount;i++){
+    dustPos[i*3]=(Math.random()-0.5)*1200;
+    dustPos[i*3+1]=Math.random()*600;
+    dustPos[i*3+2]=(Math.random()-0.5)*1200;
+  }
+  dustGeom.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
+  const dust=new THREE.Points(dustGeom,new THREE.PointsMaterial({
+    color:0xe6d49a,size:1.5,transparent:true,opacity:0,
+    blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true
+  }));
+  scene.add(dust);
+
+  /* SCROLL PROGRESS */
+  function getProgress(){
+    const rect=demoSection.getBoundingClientRect();
+    const total=demoSection.offsetHeight-window.innerHeight;
+    const scrolled=-rect.top;
+    return clamp(scrolled/total,0,1);
+  }
+
+  /* STAGE DEFINITIONS */
+  const stages=[
+    {p:0,    roman:'i',   name:'Above the <em>clouds</em>',          sub:'The site opens in silence above cloud cover. Soft light, diffused.'},
+    {p:0.20, roman:'ii',  name:'Through the <em>atmosphere</em>',     sub:'Clouds part. Kenya emerges below — Rift Valley, plateau, lakes.'},
+    {p:0.45, roman:'iii', name:'The <em>branch</em>',                sub:'Nairobi rises ahead. Or Kilifi. Or Nanyuki. The geography becomes the navigation.'},
+    {p:0.70, roman:'iv',  name:'The <em>arrival</em>',               sub:'You land at the edge of a property. The 1884 farmhouse. The Naivasha estate.'},
+    {p:0.90, roman:'v',   name:'The <em>garden</em>',                sub:'Where the trees live. The soul of the brand made visible.'}
+  ];
+
+  const altEl=document.getElementById('altValue');
+  const stageRoman=document.querySelector('.descent-stage-label-roman');
+  const stageName=document.querySelector('.descent-stage-label-name');
+  const stageSub=document.querySelector('.descent-stage-label-sub');
+  const progressFill=document.getElementById('progressFill');
+  const stageEls=document.querySelectorAll('.descent-progress-stages span');
+
+  let currentStage=-1;
+  function updateHUD(p){
+    /* Altitude — 12,000m → 0m (cosmetic) */
+    const alt=Math.round(lerp(12000,0,p));
+    if(altEl)altEl.textContent=alt.toLocaleString();
+
+    /* Stage detection */
+    let idx=0;
+    for(let i=0;i<stages.length;i++){if(p>=stages[i].p)idx=i;}
+    if(idx!==currentStage){
+      currentStage=idx;
+      const s=stages[idx];
+      if(stageRoman)stageRoman.textContent=s.roman;
+      if(stageName)stageName.innerHTML=s.name;
+      if(stageSub)stageSub.textContent=s.sub;
+      stageEls.forEach((el,i)=>el.classList.toggle('active',i===idx));
+    }
+
+    if(progressFill)progressFill.style.width=(p*100)+'%';
+  }
+
+  /* SCENE UPDATE — main interpolation function */
+  function updateScene(p){
+    /* Camera path: high altitude → ground level */
+    const cameraEase=smoothstep(0,1,p);
+    camera.position.y=lerp(2400,40,cameraEase);
+    camera.position.z=lerp(400,80,cameraEase);
+    /* Slight forward drift in x for variation */
+    camera.position.x=Math.sin(p*Math.PI)*60;
+
+    /* Camera lookAt — descends with us */
+    const lookY=lerp(1500,28,cameraEase);
+    const lookZ=lerp(-200,-300,p);
+    camera.lookAt(0,lookY,lookZ);
+
+    /* Sun position — moves to horizon as we descend */
+    sunDisc.position.y=lerp(800,180,p);
+    sunGlow.position.y=lerp(800,180,p);
+    sunDisc.material.opacity=lerp(0.4,0.9,smoothstep(0.3,0.85,p));
+
+    /* Background colour shifts: deep night → atmospheric → warm horizon */
+    const bgColor=new THREE.Color();
+    if(p<0.3){
+      bgColor.setHSL(0.7,0.4,lerp(0.02,0.08,p/0.3));
+    }else if(p<0.6){
+      bgColor.setHSL(lerp(0.7,0.08,(p-0.3)/0.3),0.5,lerp(0.08,0.18,(p-0.3)/0.3));
+    }else{
+      bgColor.setHSL(0.08,0.4,lerp(0.18,0.06,(p-0.6)/0.4));
+    }
+    scene.background=bgColor;
+    scene.fog.color=bgColor;
+    scene.fog.density=lerp(0.0002,0.002,p);
+
+    /* Stars: visible at altitude only */
+    stars.material.opacity=lerp(0.95,0,smoothstep(0.12,0.35,p));
+
+    /* Clouds: peak between 0.15 and 0.45 */
+    let cloudOp;
+    if(p<0.15)cloudOp=smoothstep(0,0.15,p);
+    else if(p<0.45)cloudOp=1;
+    else cloudOp=lerp(1,0,smoothstep(0.45,0.65,p));
+    cloudGroup.children.forEach(c=>c.material.opacity=cloudOp*0.7);
+    /* Clouds drift */
+    cloudGroup.rotation.y=p*0.2;
+
+    /* Terrain: visible from 0.2 onwards */
+    terrainMat.opacity=smoothstep(0.18,0.42,p);
+
+    /* City: visible 0.5–0.85 */
+    const cityOp=smoothstep(0.5,0.72,p)*lerp(1,0.4,smoothstep(0.85,1,p));
+    cityGroup.children.forEach(c=>{
+      if(c.material===buildingMat){
+        // shared material — set once
+      }else{
+        c.material.opacity=cityOp*0.95;
+      }
+    });
+    buildingMat.opacity=cityOp;
+    /* City window flicker */
+    cityWindows.forEach((w,i)=>{
+      w.material.opacity=cityOp*lerp(0.5,1,(Math.sin(performance.now()*0.0008+i)*0.5+0.5));
+    });
+
+    /* Gate: visible 0.82+ */
+    const gateOp=smoothstep(0.82,0.95,p);
+    stoneMat.opacity=gateOp;
+    goldMat.opacity=gateOp*0.9;
+    path.material.opacity=gateOp*0.4;
+
+    /* Trees: visible 0.92+ */
+    const treeOp=smoothstep(0.92,1,p);
+    trunkMat.opacity=treeOp;
+    leafMat.opacity=treeOp;
+
+    /* Dust particles: low altitude */
+    dust.material.opacity=smoothstep(0.4,0.7,p)*0.4;
+    dust.rotation.y=p*0.5;
+  }
+
+  let renderRAF=null;
+  function render(){
+    const p=getProgress();
+    updateScene(p);
+    updateHUD(p);
+    /* Star twinkle */
+    stars.rotation.y=performance.now()*0.00002;
+    renderer.render(scene,camera);
+    renderRAF=requestAnimationFrame(render);
+  }
+  render();
+
+  function onResize(){
+    w=window.innerWidth;h=window.innerHeight;
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);
+  }
+  window.addEventListener('resize',onResize);
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━ NIGHT SKY — interactive constellations */
+(function(){
+  const canvas=document.getElementById('nightCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const hint=document.getElementById('nightHint');
+
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio,2);
+    const r=canvas.getBoundingClientRect();
+    canvas.width=r.width*dpr;canvas.height=r.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+
+  /* Background star field */
+  const bgStars=Array.from({length:280},()=>({
+    x:Math.random(),y:Math.random(),
+    r:Math.random()*1.2+0.2,o:Math.random()*0.6+0.2,
+    tw:Math.random()*0.015+0.003
+  }));
+
+  /* Constellations — each region is a constellation */
+  const constellations=[
+    {name:'NAIROBI',sub:'The capital',
+     stars:[[0.18,0.40],[0.22,0.45],[0.27,0.42],[0.25,0.50],[0.31,0.48],[0.28,0.55]],
+     edges:[[0,1],[1,2],[1,3],[3,4],[3,5]]},
+    {name:'NANYUKI',sub:'The mountain',
+     stars:[[0.45,0.20],[0.50,0.25],[0.48,0.32],[0.54,0.28],[0.52,0.36]],
+     edges:[[0,1],[1,2],[1,3],[3,4]]},
+    {name:'KILIFI',sub:'The coast',
+     stars:[[0.72,0.55],[0.78,0.50],[0.80,0.58],[0.74,0.62],[0.82,0.65]],
+     edges:[[0,1],[1,2],[2,4],[2,3],[3,0]]},
+    {name:'LAMU',sub:'The baobabs',
+     stars:[[0.85,0.30],[0.90,0.35],[0.88,0.42],[0.93,0.40]],
+     edges:[[0,1],[1,2],[1,3],[2,3]]},
+    {name:'NAIVASHA',sub:'The lake',
+     stars:[[0.32,0.70],[0.38,0.75],[0.36,0.82],[0.42,0.78],[0.40,0.85]],
+     edges:[[0,1],[1,2],[1,3],[3,4],[2,4]]}
+  ];
+
+  /* Faint private-collection stars — at edges */
+  const privateStars=Array.from({length:8},()=>({
+    x:Math.random()*0.95+0.025,y:Math.random()*0.95+0.025,
+    r:0.6,o:0.25
+  }));
+
+  let mouse={x:-1,y:-1};let hovered=null;
+  canvas.addEventListener('mousemove',(e)=>{
+    const r=canvas.getBoundingClientRect();
+    mouse.x=(e.clientX-r.left)/r.width;
+    mouse.y=(e.clientY-r.top)/r.height;
+  });
+  canvas.addEventListener('mouseleave',()=>{mouse.x=-1;mouse.y=-1;hovered=null;if(hint)hint.textContent='Hover the constellations';});
+
+  let t=0;
+  function draw(){
+    t+=1;
+    const w=canvas.getBoundingClientRect().width;
+    const h=canvas.getBoundingClientRect().height;
+
+    /* Clear with night gradient */
+    const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*0.7);
+    g.addColorStop(0,'#1a1428');g.addColorStop(0.5,'#0d0a18');g.addColorStop(1,'#06050a');
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+
+    /* Background stars */
+    bgStars.forEach(s=>{
+      const tw=Math.sin(t*s.tw)*0.3+0.7;
+      ctx.globalAlpha=s.o*tw;
+      ctx.fillStyle='#e6d49a';
+      ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+
+    /* Private faint stars */
+    privateStars.forEach(s=>{
+      ctx.globalAlpha=s.o;
+      ctx.fillStyle='#c8a84b';
+      ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+
+    /* Detect hover */
+    let newHover=null;
+    constellations.forEach(con=>{
+      con.stars.forEach(([sx,sy])=>{
+        const dx=mouse.x-sx;const dy=mouse.y-sy;
+        if(Math.hypot(dx*w,dy*h)<60)newHover=con;
+      });
+      /* Also check center of constellation */
+      const cx=con.stars.reduce((a,s)=>a+s[0],0)/con.stars.length;
+      const cy=con.stars.reduce((a,s)=>a+s[1],0)/con.stars.length;
+      if(Math.hypot((mouse.x-cx)*w,(mouse.y-cy)*h)<90)newHover=con;
+    });
+    if(newHover!==hovered){
+      hovered=newHover;
+      if(hint){
+        if(hovered)hint.textContent=hovered.name+' · '+hovered.sub;
+        else hint.textContent='Hover the constellations';
+      }
+    }
+
+    /* Constellations */
+    constellations.forEach(con=>{
+      const isHovered=con===hovered;
+      const stars=con.stars.map(([sx,sy])=>[sx*w,sy*h]);
+
+      /* Edges */
+      ctx.strokeStyle=isHovered?'rgba(230,212,154,0.7)':'rgba(200,168,75,0.18)';
+      ctx.lineWidth=isHovered?1:0.5;
+      ctx.beginPath();
+      con.edges.forEach(([a,b])=>{
+        ctx.moveTo(stars[a][0],stars[a][1]);
+        ctx.lineTo(stars[b][0],stars[b][1]);
+      });
+      ctx.stroke();
+
+      /* Stars */
+      stars.forEach(([sx,sy])=>{
+        if(isHovered){
+          /* Glow */
+          const gg=ctx.createRadialGradient(sx,sy,0,sx,sy,16);
+          gg.addColorStop(0,'rgba(230,212,154,0.9)');
+          gg.addColorStop(1,'rgba(230,212,154,0)');
+          ctx.fillStyle=gg;
+          ctx.beginPath();ctx.arc(sx,sy,16,0,Math.PI*2);ctx.fill();
+        }
+        ctx.fillStyle=isHovered?'#f2ede3':'#c8a84b';
+        ctx.beginPath();ctx.arc(sx,sy,isHovered?2.5:1.6,0,Math.PI*2);ctx.fill();
+      });
+
+      /* Label when hovered */
+      if(isHovered){
+        const cx=stars.reduce((a,s)=>a+s[0],0)/stars.length;
+        const cy=stars.reduce((a,s)=>a+s[1],0)/stars.length;
+        ctx.font='400 11px Jost,sans-serif';
+        ctx.fillStyle='#e6d49a';
+        ctx.textAlign='center';
+        ctx.letterSpacing='4px';
+        ctx.fillText(con.name,cx,cy-32);
+        ctx.font='italic 300 12px Cormorant Garamond,serif';
+        ctx.fillStyle='#847d74';
+        ctx.fillText(con.sub,cx,cy+44);
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━ TIDE — animated water with drag interaction */
+(function(){
+  const canvas=document.getElementById('tideCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let dpr=Math.min(window.devicePixelRatio,2);
+  function resize(){
+    const r=canvas.getBoundingClientRect();
+    canvas.width=r.width*dpr;canvas.height=r.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+
+  /* Tide level: 0 = high tide, 1 = lowest tide */
+  let tide=0.3;let target=0.3;let dragging=false;
+  canvas.addEventListener('mousedown',(e)=>{dragging=true;updateTide(e);});
+  window.addEventListener('mouseup',()=>{dragging=false;});
+  window.addEventListener('mousemove',(e)=>{if(dragging)updateTide(e);});
+  canvas.addEventListener('touchstart',(e)=>{dragging=true;updateTide(e.touches[0]);},{passive:true});
+  window.addEventListener('touchend',()=>{dragging=false;});
+  window.addEventListener('touchmove',(e)=>{if(dragging)updateTide(e.touches[0]);},{passive:true});
+  function updateTide(e){
+    const r=canvas.getBoundingClientRect();
+    const y=(e.clientY-r.top)/r.height;
+    target=clamp(y,0,1);
+  }
+
+  /* Hidden treasures revealed by tide */
+  const treasures=[
+    {x:0.18,y:0.55,reveal:0.55,label:'A baobab'},
+    {x:0.5,y:0.62,reveal:0.7,label:'The Private Office'},
+    {x:0.82,y:0.58,reveal:0.45,label:'The reef'}
+  ];
+
+  /* Foreground sand particles */
+  const sand=Array.from({length:60},()=>({x:Math.random(),y:0.85+Math.random()*0.13,r:Math.random()*1.2+0.4}));
+
+  let t=0;let auto=true;
+  setTimeout(()=>{auto=false;},6000);
+  function draw(){
+    t+=1;
+    const w=canvas.getBoundingClientRect().width;
+    const h=canvas.getBoundingClientRect().height;
+
+    /* Auto-tide animation if user hasn't interacted */
+    if(auto)target=0.3+Math.sin(t*0.005)*0.35;
+
+    tide+=(target-tide)*0.05;
+
+    /* Sky gradient */
+    const sky=ctx.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,'#1a2535');sky.addColorStop(0.5,'#3a3520');sky.addColorStop(0.85,'#4a3520');sky.addColorStop(1,'#3a2818');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+
+    /* Sun */
+    const sunY=h*0.35;
+    const sunGlow=ctx.createRadialGradient(w*0.5,sunY,0,w*0.5,sunY,w*0.5);
+    sunGlow.addColorStop(0,'rgba(232,212,154,0.4)');
+    sunGlow.addColorStop(0.3,'rgba(184,82,46,0.15)');
+    sunGlow.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=sunGlow;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#e6d49a';
+    ctx.beginPath();ctx.arc(w*0.5,sunY,32,0,Math.PI*2);ctx.fill();
+
+    /* Sand / seabed — visible based on tide */
+    const sandTop=h*(0.55+tide*0.30);
+    const sandGrad=ctx.createLinearGradient(0,sandTop-20,0,h);
+    sandGrad.addColorStop(0,'#5a4830');
+    sandGrad.addColorStop(0.5,'#6a5538');
+    sandGrad.addColorStop(1,'#3a2818');
+    ctx.fillStyle=sandGrad;
+    ctx.fillRect(0,sandTop,w,h-sandTop);
+
+    /* Treasures emerge as tide goes out */
+    treasures.forEach(tr=>{
+      if(tide>tr.reveal){
+        const op=smoothstep(tr.reveal,tr.reveal+0.1,tide);
+        ctx.globalAlpha=op;
+        const tx=tr.x*w;
+        const ty=h*(0.60+tide*0.25);
+        /* Draw a small marker */
+        ctx.fillStyle='#c8a84b';
+        ctx.beginPath();ctx.arc(tx,ty,3,0,Math.PI*2);ctx.fill();
+        /* Glow */
+        const tg=ctx.createRadialGradient(tx,ty,0,tx,ty,30);
+        tg.addColorStop(0,'rgba(200,168,75,0.4)');
+        tg.addColorStop(1,'rgba(200,168,75,0)');
+        ctx.fillStyle=tg;
+        ctx.beginPath();ctx.arc(tx,ty,30,0,Math.PI*2);ctx.fill();
+        /* Label */
+        ctx.font='italic 300 12px Cormorant Garamond,serif';
+        ctx.fillStyle='#e6d49a';
+        ctx.textAlign='center';
+        ctx.fillText(tr.label,tx,ty-12);
+        ctx.globalAlpha=1;
+      }
+    });
+
+    /* Sand grains */
+    sand.forEach(s=>{
+      const sy=h*(0.55+tide*0.30)+s.y*h*0.12*(1-tide*0.5);
+      if(sy>h*(0.55+tide*0.30)){
+        ctx.fillStyle='rgba(230,210,180,0.25)';
+        ctx.beginPath();ctx.arc(s.x*w,sy,s.r,0,Math.PI*2);ctx.fill();
+      }
+    });
+
+    /* Water surface — animated waves */
+    const waterTop=h*(0.55+tide*0.30);
+    const waterGrad=ctx.createLinearGradient(0,waterTop,0,h);
+    waterGrad.addColorStop(0,'rgba(60,90,120,0.5)');
+    waterGrad.addColorStop(0.4,'rgba(40,70,100,0.85)');
+    waterGrad.addColorStop(1,'rgba(20,40,70,0.95)');
+    ctx.fillStyle=waterGrad;
+    ctx.beginPath();
+    ctx.moveTo(0,h);
+    for(let x=0;x<=w;x+=4){
+      const wave=Math.sin(x*0.02+t*0.04)*4 + Math.sin(x*0.05+t*0.03)*2;
+      ctx.lineTo(x,waterTop+wave);
+    }
+    ctx.lineTo(w,h);ctx.closePath();ctx.fill();
+
+    /* Water highlights — gold glints */
+    ctx.strokeStyle='rgba(230,212,154,0.3)';
+    ctx.lineWidth=0.5;
+    ctx.beginPath();
+    for(let x=0;x<=w;x+=4){
+      const wave=Math.sin(x*0.02+t*0.04)*4 + Math.sin(x*0.05+t*0.03)*2;
+      const y=waterTop+wave;
+      if(Math.sin(x*0.08+t*0.05)>0.5){
+        ctx.moveTo(x-3,y);ctx.lineTo(x+3,y);
+      }
+    }
+    ctx.stroke();
+
+    /* Tide level indicator */
+    if(dragging){
+      ctx.fillStyle='rgba(230,212,154,0.8)';
+      ctx.font='400 10px Jost,sans-serif';
+      ctx.textAlign='right';
+      ctx.fillText(`TIDE ${Math.round((1-tide)*100)}%`,w-16,waterTop-8);
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━ LIVING MAP OF KENYA — SVG */
+(function(){
+  const svg=document.getElementById('mapSvg');
+  if(!svg)return;
+  const NS='http://www.w3.org/2000/svg';
+
+  /* Stylized Kenya outline (abstract — not topographically exact) */
+  const kenyaPath='M 230 80 L 280 75 L 340 70 L 400 78 L 470 110 L 510 160 L 525 220 L 530 280 L 525 340 L 500 390 L 470 420 L 420 430 L 360 415 L 310 395 L 270 365 L 240 320 L 215 270 L 200 220 L 200 160 L 215 110 Z';
+
+  /* Regions with their hover positions */
+  const regions=[
+    {name:'NAIROBI',cx:340,cy:280,desc:'The capital. The 1884 farmhouse. Riverside.'},
+    {name:'NANYUKI',cx:355,cy:200,desc:'Mount Kenya. The 500-acre estate.'},
+    {name:'NAIVASHA',cx:295,cy:255,desc:'Acacia. Zebra. The 1930s house.'},
+    {name:'KILIFI',cx:475,cy:340,desc:'The coast. Mangroves. The development.'},
+    {name:'LAMU',cx:495,cy:255,desc:'The baobabs. The discreet collection.'}
+  ];
+
+  /* Background */
+  const bg=document.createElementNS(NS,'rect');
+  bg.setAttribute('width','600');bg.setAttribute('height','480');
+  bg.setAttribute('fill','#0a0810');
+  svg.appendChild(bg);
+
+  /* Constellation-style background dots */
+  for(let i=0;i<60;i++){
+    const dot=document.createElementNS(NS,'circle');
+    dot.setAttribute('cx',Math.random()*600);
+    dot.setAttribute('cy',Math.random()*480);
+    dot.setAttribute('r',Math.random()*1+0.3);
+    dot.setAttribute('fill','#c8a84b');
+    dot.setAttribute('opacity',Math.random()*0.4+0.1);
+    svg.appendChild(dot);
+  }
+
+  /* Kenya outline */
+  const country=document.createElementNS(NS,'path');
+  country.setAttribute('d',kenyaPath);
+  country.setAttribute('fill','rgba(200,168,75,0.04)');
+  country.setAttribute('stroke','rgba(200,168,75,0.4)');
+  country.setAttribute('stroke-width','0.8');
+  country.setAttribute('stroke-dasharray','3 4');
+  svg.appendChild(country);
+
+  /* Inner faint glow */
+  const glow=document.createElementNS(NS,'path');
+  glow.setAttribute('d',kenyaPath);
+  glow.setAttribute('fill','url(#kenyaGrad)');
+  glow.setAttribute('opacity','0.3');
+  const defs=document.createElementNS(NS,'defs');
+  defs.innerHTML=`<radialGradient id="kenyaGrad" cx="55%" cy="55%" r="50%"><stop offset="0%" stop-color="#c8a84b" stop-opacity="0.15"/><stop offset="100%" stop-color="#c8a84b" stop-opacity="0"/></radialGradient>`;
+  svg.appendChild(defs);
+  svg.appendChild(glow);
+
+  /* Title */
+  const title=document.createElementNS(NS,'text');
+  title.setAttribute('x',300);title.setAttribute('y',56);
+  title.setAttribute('text-anchor','middle');
+  title.setAttribute('font-family','Cormorant Garamond,serif');
+  title.setAttribute('font-style','italic');
+  title.setAttribute('font-size',16);
+  title.setAttribute('fill','#c8a84b');
+  title.setAttribute('letter-spacing','0.3em');
+  title.textContent='K E N Y A';
+  svg.appendChild(title);
+
+  /* Regions */
+  regions.forEach(reg=>{
+    const grp=document.createElementNS(NS,'g');
+    grp.setAttribute('class','region');
+    grp.style.cursor='pointer';
+    grp.style.transition='all 0.4s ease';
+
+    /* Pulse ring */
+    const ring=document.createElementNS(NS,'circle');
+    ring.setAttribute('cx',reg.cx);ring.setAttribute('cy',reg.cy);
+    ring.setAttribute('r',16);
+    ring.setAttribute('fill','none');
+    ring.setAttribute('stroke','#c8a84b');
+    ring.setAttribute('stroke-width','0.5');
+    ring.setAttribute('opacity','0.3');
+    grp.appendChild(ring);
+
+    /* Outer glow circle (visible on hover) */
+    const glowC=document.createElementNS(NS,'circle');
+    glowC.setAttribute('cx',reg.cx);glowC.setAttribute('cy',reg.cy);
+    glowC.setAttribute('r',32);
+    glowC.setAttribute('fill','#c8a84b');
+    glowC.setAttribute('opacity','0');
+    glowC.style.transition='opacity 0.4s ease';
+    grp.appendChild(glowC);
+
+    /* Center dot */
+    const dot=document.createElementNS(NS,'circle');
+    dot.setAttribute('cx',reg.cx);dot.setAttribute('cy',reg.cy);
+    dot.setAttribute('r',4);
+    dot.setAttribute('fill','#c8a84b');
+    grp.appendChild(dot);
+
+    /* Label */
+    const label=document.createElementNS(NS,'text');
+    label.setAttribute('x',reg.cx);label.setAttribute('y',reg.cy-22);
+    label.setAttribute('text-anchor','middle');
+    label.setAttribute('font-family','Jost,sans-serif');
+    label.setAttribute('font-size','9');
+    label.setAttribute('letter-spacing','0.3em');
+    label.setAttribute('fill','#e6d49a');
+    label.setAttribute('opacity','0.6');
+    label.style.transition='all 0.4s ease';
+    label.textContent=reg.name;
+    grp.appendChild(label);
+
+    /* Description (hidden until hover) */
+    const desc=document.createElementNS(NS,'text');
+    desc.setAttribute('x',reg.cx);desc.setAttribute('y',reg.cy+24);
+    desc.setAttribute('text-anchor','middle');
+    desc.setAttribute('font-family','Cormorant Garamond,serif');
+    desc.setAttribute('font-style','italic');
+    desc.setAttribute('font-size','11');
+    desc.setAttribute('fill','#847d74');
+    desc.setAttribute('opacity','0');
+    desc.style.transition='opacity 0.4s ease';
+    desc.textContent=reg.desc;
+    grp.appendChild(desc);
+
+    grp.addEventListener('mouseenter',()=>{
+      glowC.setAttribute('opacity','0.18');
+      label.setAttribute('opacity','1');
+      label.setAttribute('font-size','11');
+      desc.setAttribute('opacity','1');
+      ring.setAttribute('r','24');ring.setAttribute('opacity','0.7');
+      dot.setAttribute('r','6');
+    });
+    grp.addEventListener('mouseleave',()=>{
+      glowC.setAttribute('opacity','0');
+      label.setAttribute('opacity','0.6');
+      label.setAttribute('font-size','9');
+      desc.setAttribute('opacity','0');
+      ring.setAttribute('r','16');ring.setAttribute('opacity','0.3');
+      dot.setAttribute('r','4');
+    });
+
+    svg.appendChild(grp);
+  });
+
+  /* Pulse animation on rings */
+  let pt=0;
+  function pulse(){
+    pt+=0.02;
+    const rings=svg.querySelectorAll('.region circle:first-child');
+    rings.forEach((r,i)=>{
+      const phase=Math.sin(pt+i*1.3)*0.5+0.5;
+      r.setAttribute('r',16+phase*4);
+    });
+    requestAnimationFrame(pulse);
+  }
+  pulse();
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━ SCROLL REVEAL */
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+})();
+
+/* ━━━━━━━━━━━━━━━━━━━━━ NAV FADE */
+(function(){
+  const nav=document.querySelector('.nav');
+  nav.style.opacity='0';
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>80){nav.style.opacity='1';nav.style.pointerEvents='auto';}
+    else{nav.style.opacity='0';}
+  });
+})();
+</script>
+
+</body>
+</html>
